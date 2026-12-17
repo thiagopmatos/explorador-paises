@@ -3,6 +3,11 @@ import CartaoPais from "./components/CartaoPais.jsx";
 
 const URL_PAISES = "https://raw.githubusercontent.com/mledoze/countries/v4.1.1/countries.json";
 
+function semAcento(texto){
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+
 export default function App() {
   const [paises, setPaises] = useState([]);
   const [carregando, setCarregando] = useState(true);
@@ -39,7 +44,7 @@ export default function App() {
   }, []);
 
   const paisesFiltrados = paises.filter((p) =>                   
-    p.nome.toLowerCase().includes(busca.toLowerCase())
+    semAcento(p.nome).includes(semAcento(busca))
   );
 
   
@@ -57,7 +62,7 @@ export default function App() {
       <p>Países encontrados: {paisesFiltrados.length} </p>
       {carregando ? <p>Carregando...</p> : null}
       {erro ? <p style={{ color: "red" }}>{erro}</p> : null}
-      {paisesFiltrados.length === 0 ? <p>Nenhum país encontrado</p> : null}
+      {!carregando && paisesFiltrados.length === 0 ? <p>Nenhum país encontrado</p> : null}
 
       {paisesFiltrados.map((p) => (                               
         <CartaoPais
