@@ -4,9 +4,10 @@ import CartaoPais from "./components/CartaoPais.jsx";
 const URL_PAISES = "https://raw.githubusercontent.com/mledoze/countries/v4.1.1/countries.json";
 
 export default function App() {
-  const [paises, setPaises] = useState([]);          // começa como lista vazia
-  const [carregando, setCarregando] = useState(true);  // começa carregando
-  const [erro, setErro] = useState("");              // começa sem erro
+  const [paises, setPaises] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
+  const [busca, setBusca] = useState("");                         
 
   useEffect(() => {
     async function buscarPaises() {
@@ -37,13 +38,28 @@ export default function App() {
     buscarPaises();
   }, []);
 
+  const paisesFiltrados = paises.filter((p) =>                   
+    p.nome.toLowerCase().includes(busca.toLowerCase())
+  );
+
+  
+
   return (
     <>
       <h1>Explorador de Países</h1>
-      {carregando && <p>Carregando...</p>}
-      {erro && <p style={{ color: "red" }}>{erro}</p>}
 
-      {paises.map((p) => (
+      <input                                                       
+        placeholder="Buscar país..."
+        value={busca}
+        onChange={(e) => setBusca(e.target.value)}
+      />
+
+      <p>Países encontrados: {paisesFiltrados.length} </p>
+      {carregando ? <p>Carregando...</p> : null}
+      {erro ? <p style={{ color: "red" }}>{erro}</p> : null}
+      {paisesFiltrados.length === 0 ? <p>Nenhum país encontrado</p> : null}
+
+      {paisesFiltrados.map((p) => (                               
         <CartaoPais
           key={p.codigo}
           nome={p.nome}
