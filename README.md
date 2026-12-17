@@ -2,7 +2,7 @@
 
 Aplicação web que lista os 250 países do mundo, com bandeira, capital, continente e área, com busca por nome e filtro por continente.
 
-🔗 **Acesse:** (link em breve)
+🔗 **Acesse:** https://explorador-paises-coral.vercel.app
 
 ## Funcionalidades
 
