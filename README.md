@@ -1,16 +1,35 @@
-# React + Vite
+# 🌍 Explorador de Países
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web que lista os 250 países do mundo, com bandeira, capital, continente e área, com busca por nome e filtro por continente.
 
-Currently, two official plugins are available:
+🔗 **Acesse:** (link em breve)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Lista de países com bandeira, capital, continente e área
+- Busca por nome, sem diferenciar maiúsculas, minúsculas e acentos ("japao" encontra "Japão")
+- Filtro por continente, que funciona junto com a busca
+- Botão para limpar os filtros
+- Mensagens de carregamento, de erro e de "nenhum país encontrado"
+- Layout em grade responsivo (computador, tablet e celular)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias
 
-## Expanding the ESLint configuration
+- React (useState, useEffect, componentes e props)
+- JavaScript (fetch com async/await, filter, map)
+- CSS (Grid e Flexbox)
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Como rodar no seu computador
+
+```bash
+git clone https://github.com/thiagopmatos/explorador-paises.git
+cd explorador-paises
+npm install
+npm run dev
+```
+
+## Créditos
+
+- Dados dos países: [mledoze/countries](https://github.com/mledoze/countries) (licença ODbL)
+- Bandeiras: [Flagpedia / flagcdn](https://flagcdn.com)
