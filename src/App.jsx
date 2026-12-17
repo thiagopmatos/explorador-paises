@@ -3,16 +3,31 @@ import CartaoPais from "./components/CartaoPais.jsx";
 
 const URL_PAISES = "https://raw.githubusercontent.com/mledoze/countries/v4.1.1/countries.json";
 
-function semAcento(texto){
+const CONTINENTES = {
+  Africa: "África",
+  Americas: "Américas",
+  Antarctic: "Antártida",
+  Asia: "Ásia",
+  Europe: "Europa",
+  Oceania: "Oceania",
+};
+
+function semAcento(texto) {
   return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
-
+  
 
 export default function App() {
   const [paises, setPaises] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
-  const [busca, setBusca] = useState("");                         
+  const [busca, setBusca] = useState("");
+  const [continente, setContinente] = useState("");
+
+  function limparFiltros() {
+    setBusca("");
+    setContinente("");
+  }
 
   useEffect(() => {
     async function buscarPaises() {
@@ -28,7 +43,7 @@ export default function App() {
           codigo: p.cca2,
           nome: p.translations.por.common,
           capital: p.capital[0],
-          continente: p.region,
+          continente: CONTINENTES[p.region],
           area: p.area,
           bandeira: `https://flagcdn.com/w320/${p.cca2.toLowerCase()}.png`,
         }));
@@ -43,28 +58,40 @@ export default function App() {
     buscarPaises();
   }, []);
 
-  const paisesFiltrados = paises.filter((p) =>                   
-    semAcento(p.nome).includes(semAcento(busca))
+  const paisesFiltrados = paises.filter((p) =>
+    semAcento(p.nome).includes(semAcento(busca)) &&
+    (continente === "" || p.continente === continente)
   );
-
-  
 
   return (
     <>
       <h1>Explorador de Países</h1>
 
-      <input                                                       
+      <input
         placeholder="Buscar país..."
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
       />
 
-      <p>Países encontrados: {paisesFiltrados.length} </p>
+      <select value={continente} onChange={(e) => setContinente(e.target.value)}>
+        <option value="">Todos os continentes</option>
+        <option value="África">África</option>
+        <option value="Américas">Américas</option>
+        <option value="Antártida">Antártida</option>
+        <option value="Ásia">Ásia</option>
+        <option value="Europa">Europa</option>
+        <option value="Oceania">Oceania</option>
+      </select>
+
+      <button onClick={limparFiltros}>Limpar filtros</button>
+    
+      <p>Países encontrados: {paisesFiltrados.length}</p>
+
       {carregando ? <p>Carregando...</p> : null}
       {erro ? <p style={{ color: "red" }}>{erro}</p> : null}
       {!carregando && paisesFiltrados.length === 0 ? <p>Nenhum país encontrado</p> : null}
 
-      {paisesFiltrados.map((p) => (                               
+      {paisesFiltrados.map((p) => (
         <CartaoPais
           key={p.codigo}
           nome={p.nome}
