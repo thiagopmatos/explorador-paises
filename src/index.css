@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.filtros input,
+.filtros select,
+.filtros button {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filtros button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.filtros button:hover {
+  background: #1d4ed8;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.cartao-pais {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s
+}
+
+.cartao-pais img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.cartao-pais:hover {
+    transform: translateY(-4px);
+}
+
+.cartao-pais h2 {
+  font-size: 18px;
+  margin: 12px 16px 8px;
+}
+
+.cartao-pais p {
+  margin: 4px 16px;
+  font-size: 14px;
+  color: #52606d;
+}
+
+.cartao-pais p:last-child {
+  margin-bottom: 16px;
+}

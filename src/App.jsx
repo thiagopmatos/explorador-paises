@@ -63,44 +63,48 @@ export default function App() {
     (continente === "" || p.continente === continente)
   );
 
-  return (
-    <>
+   return (
+    <main className="container">
       <h1>Explorador de Países</h1>
 
-      <input
-        placeholder="Buscar país..."
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-      />
+      <div className="filtros">
+        <input
+          placeholder="Buscar país..."
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+        />
 
-      <select value={continente} onChange={(e) => setContinente(e.target.value)}>
-        <option value="">Todos os continentes</option>
-        <option value="África">África</option>
-        <option value="Américas">Américas</option>
-        <option value="Antártida">Antártida</option>
-        <option value="Ásia">Ásia</option>
-        <option value="Europa">Europa</option>
-        <option value="Oceania">Oceania</option>
-      </select>
+        <select value={continente} onChange={(e) => setContinente(e.target.value)}>
+          <option value="">Todos os continentes</option>
+          <option value="África">África</option>
+          <option value="Américas">Américas</option>
+          <option value="Antártida">Antártida</option>
+          <option value="Ásia">Ásia</option>
+          <option value="Europa">Europa</option>
+          <option value="Oceania">Oceania</option>
+        </select>
 
-      <button onClick={limparFiltros}>Limpar filtros</button>
-    
+        <button onClick={limparFiltros}>Limpar filtros</button>
+      </div>
+
       <p>Países encontrados: {paisesFiltrados.length}</p>
 
       {carregando ? <p>Carregando...</p> : null}
       {erro ? <p style={{ color: "red" }}>{erro}</p> : null}
       {!carregando && paisesFiltrados.length === 0 ? <p>Nenhum país encontrado</p> : null}
 
-      {paisesFiltrados.map((p) => (
-        <CartaoPais
-          key={p.codigo}
-          nome={p.nome}
-          capital={p.capital}
-          continente={p.continente}
-          bandeira={p.bandeira}
-          area={p.area}
-        />
-      ))}
-    </>
+      <div className="grade">
+        {paisesFiltrados.map((p) => (
+          <CartaoPais
+            key={p.codigo}
+            nome={p.nome}
+            capital={p.capital}
+            continente={p.continente}
+            bandeira={p.bandeira}
+            area={p.area}
+          />
+        ))}
+      </div>
+    </main>
   );
 }
